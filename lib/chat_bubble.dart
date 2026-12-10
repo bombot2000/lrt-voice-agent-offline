@@ -118,8 +118,9 @@ class ChatBubble extends StatelessWidget {
           if (!isUser && message.showActions)
             Padding(
               padding: const EdgeInsets.only(left: 38, top: 2),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   TextButton.icon(
                     onPressed: () async {
