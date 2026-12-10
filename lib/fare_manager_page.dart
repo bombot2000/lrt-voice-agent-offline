@@ -261,34 +261,34 @@ class _FareManagerPageState extends State<FareManagerPage> {
               style: theme.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 9),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15)),
-                  ),
-                  onPressed: busy ? null : pick,
-                  icon: const Icon(Icons.upload_file_rounded),
-                  label: const Text('Impor file'),
-                ),
+          // Tombol vertikal agar label tidak terpotong pada HP sempit
+          // atau saat ukuran teks sistem diperbesar.
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15)),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15)),
-                  ),
-                  onPressed: busy || !_hasBackup ? null : restore,
-                  icon: const Icon(Icons.restore_rounded),
-                  label: Text(_hasBackup ? 'Pulihkan backup' : 'Backup belum ada'),
-                ),
+              onPressed: busy ? null : pick,
+              icon: const Icon(Icons.upload_file_rounded),
+              label: const Text('Impor file'),
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15)),
               ),
-            ],
+              onPressed: busy || !_hasBackup ? null : restore,
+              icon: const Icon(Icons.restore_rounded),
+              label: Text(_hasBackup ? 'Pulihkan backup' : 'Backup belum ada'),
+            ),
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
