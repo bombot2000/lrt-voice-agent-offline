@@ -367,7 +367,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
           children: [
             Text('NEXT Cargo', style: TextStyle(fontWeight: FontWeight.w800)),
             Text('Asisten ongkir offline',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400)),
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400)),
           ],
         ),
         actions: [
@@ -431,7 +431,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                                   'Transkrip sementara',
                                   style: TextStyle(
                                     color: Color(0xFFB71C1C),
-                                    fontSize: 11,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w800,
                                   ),
                                 ),
@@ -442,7 +442,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                                       : _liveTranscript,
                                   style: const TextStyle(
                                     color: Color(0xFF252525),
-                                    fontSize: 14.5,
+                                    fontSize: 15,
                                     height: 1.45,
                                   ),
                                 ),
@@ -451,7 +451,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                                   'Periksa tujuan dan berat sebelum hasil dihitung',
                                   style: TextStyle(
                                     color: Color(0xFF777777),
-                                    fontSize: 10.5,
+                                    fontSize: 13,
                                   ),
                                 ),
                               ],
@@ -571,7 +571,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: (_voice.isListening || _localRecording)
                                 ? const Color(0xFFB71C1C)
                                 : const Color(0xFF62666D),
@@ -627,7 +627,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                               customBorder: const CircleBorder(),
                               onTap: _stopSpeaking,
                               child: const SizedBox(
-                                width: 44,
+                                width: 48,
                                 height: 52,
                                 child: Icon(
                                   Icons.stop_circle_outlined,
@@ -673,7 +673,7 @@ class _CargoVoiceAgentPageState extends State<CargoVoiceAgentPage> with WidgetsB
                   const Center(
                     child: Text(
                       'Tarif tersimpan di perangkat • Bisa digunakan offline',
-                      style: TextStyle(fontSize: 10.5, color: Color(0xFF858990)),
+                      style: TextStyle(fontSize: 13, color: Color(0xFF858990)),
                     ),
                   ),
                 ],
