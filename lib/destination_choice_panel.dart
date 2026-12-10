@@ -49,7 +49,7 @@ class DestinationChoicePanel extends StatelessWidget {
             const SizedBox(height: 4),
             const Text(
               'Ketuk kecamatan atau alamat yang paling sesuai.',
-              style: TextStyle(color: Color(0xFF777777), fontSize: 11.5),
+              style: TextStyle(color: Color(0xFF777777), fontSize: 12.5),
             ),
             const SizedBox(height: 9),
             ConstrainedBox(
@@ -159,7 +159,7 @@ class _DestinationChoiceTile extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: Color(0xFF777777),
                           ),
                         ),
