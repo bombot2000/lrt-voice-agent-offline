@@ -375,22 +375,48 @@ class _FareManagerPageState extends State<FareManagerPage> {
                     const Text('Cara menerapkan data',
                         style: TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 7),
-                    SegmentedButton<bool>(
-                      segments: const [
-                        ButtonSegment(
-                          value: true,
-                          icon: Icon(Icons.swap_horiz),
-                          label: Text('Ganti semua'),
+                    // Pilihan vertikal tidak overflow saat font Android diperbesar.
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: busy ? null : () => setState(() => replace = true),
+                          icon: Icon(replace
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked),
+                          label: const Text('Ganti semua'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                            foregroundColor: replace
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.onSurface,
+                            side: BorderSide(
+                              color: replace
+                                  ? theme.colorScheme.primary
+                                  : theme.colorScheme.outline,
+                            ),
+                          ),
                         ),
-                        ButtonSegment(
-                          value: false,
-                          icon: Icon(Icons.merge),
-                          label: Text('Gabungkan'),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: busy ? null : () => setState(() => replace = false),
+                          icon: Icon(!replace
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked),
+                          label: const Text('Gabungkan'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                            foregroundColor: !replace
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.onSurface,
+                            side: BorderSide(
+                              color: !replace
+                                  ? theme.colorScheme.primary
+                                  : theme.colorScheme.outline,
+                            ),
+                          ),
                         ),
                       ],
-                      selected: {replace},
-                      onSelectionChanged:
-                          busy ? null : (v) => setState(() => replace = v.first),
                     ),
                     const SizedBox(height: 8),
                     Text(
