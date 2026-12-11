@@ -37,6 +37,38 @@ void main() {
       expect(selected, same(second));
     });
 
+    testWidgets('fits narrow screen with enlarged Android text', (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final choices = List.generate(
+        6,
+        (index) => Choice('Kecamatan dengan nama panjang $index', {
+          '_suggestion_level': 'district',
+          'district': 'Kecamatan dengan nama panjang $index',
+          'city': 'Kabupaten Malang',
+          'province': 'Jawa Timur',
+        }),
+      );
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
+            child: DestinationChoicePanel(
+              choices: choices,
+              onSelected: (_) {},
+            ),
+          ),
+        ),
+      ));
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Pilih tujuan (6 saran)'), findsOneWidget);
+      expect(find.byType(SingleChildScrollView), findsOneWidget);
+    });
+
     testWidgets('uses village as title and hides when there are no choices',
         (tester) async {
       final choice = Choice('Sukun, Malang', {
