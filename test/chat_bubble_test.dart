@@ -17,10 +17,10 @@ void main() {
   });
 
   testWidgets('copy action preserves formatted motor tariff text', (tester) async {
-    const answer = 'INFORMASI TARIF NEXT CARGO\\n'
-        'Tujuan: Bangah, Gedangan, Sidoarjo, Jawa Timur\\n'
-        'Jenis kendaraan: Motor 125cc\\n'
-        'Tarif: Rp 402.500 per unit\\n'
+    const answer = 'INFORMASI TARIF NEXT CARGO\n'
+        'Tujuan: Bangah, Gedangan, Sidoarjo, Jawa Timur\n'
+        'Jenis kendaraan: Motor 125cc\n'
+        'Tarif: Rp 402.500 per unit\n'
         'Tarif tetap per unit, tidak dihitung berdasarkan berat barang.';
     String? copied;
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -45,6 +45,8 @@ void main() {
     await tester.tap(find.text('Salin'));
     await tester.pump();
     expect(copied, formatTypedReply(answer));
+    expect(copied, contains('\nTujuan:'));
+    expect(copied, contains('\nTarif: Rp 402.500 per unit\n'));
     expect(copied, contains('Tarif: Rp 402.500 per unit'));
     expect(copied, contains('tidak dihitung berdasarkan berat barang'));
   });
