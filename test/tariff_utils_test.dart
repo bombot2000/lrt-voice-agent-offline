@@ -93,6 +93,24 @@ void main() {
     expect(twice, contains('\\nEstimasi ongkir: Rp 141.000'));
   });
 
+  test('formatTypedReply preserves fixed motor and bicycle tariff lines', () {
+    const motor = 'INFORMASI TARIF NEXT CARGO\n'
+        'Tujuan: Bangah, Gedangan, Sidoarjo, Jawa Timur\n'
+        'Motor 125cc\n'
+        'Tarif: Rp 402.500 per unit\n'
+        'Tarif tetap, tidak dihitung berdasarkan berat barang.';
+    const bicycle = 'INFORMASI TARIF NEXT CARGO\n'
+        'Tujuan: Bangah, Gedangan, Sidoarjo, Jawa Timur\n'
+        'Sepeda\n'
+        'Tarif: Rp 125.000 per unit\n'
+        'Tarif tetap, tidak dihitung berdasarkan berat barang.';
+    for (final answer in [motor, bicycle]) {
+      expect(formatTypedReply(answer), answer);
+      expect(formatTypedReply(formatTypedReply(answer)), answer);
+      expect(answer, contains('per unit'));
+    }
+  });
+
   test('spokenVersion preserves sentence punctuation and words containing kg', () {
     expect(spokenVersion('Tarif khusus Rp 3.400. Tarif Pakgading tersedia.'),
         'Tarif khusus tiga ribu empat ratus rupiah. Tarif Pakgading tersedia.');
